@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f3ee" />
+  <title>Данил & Полина — 07.10.2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f5f2ed;
+      --ink:#2f2d2b;
+      --muted:#69635f;
+      --line:#bcb4ac;
+      --card:rgba(255,255,255,.28);
+      --olive:#7b806c;
+      --rose:#d8a7ab;
+      --brown:#7d5c4d;
+      --cream:#d9c896;
+      --black:#242424;
+      --grey:#969a9b;
+      --light:#e5e2de;
+      --accent:#6e554a;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--ink); background:var(--paper);
+      font-family:"Montserrat",Arial,sans-serif; overflow-x:hidden;
+    }
+    body:before{
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.35; z-index:-1;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(119,92,70,.07), transparent 25%),
+        radial-gradient(circle at 85% 70%, rgba(119,92,70,.06), transparent 30%),
+        repeating-linear-gradient(0deg, rgba(60,40,30,.018) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(60,40,30,.012) 0 1px, transparent 1px 5px);
+    }
+    .wrap{max-width:780px;margin:auto;padding:0 22px}
+    section{padding:88px 0;text-align:center}
+    .hero{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:70px 0}
+    .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:25px}
+    .line{width:270px;max-width:75%;height:1px;background:var(--line);margin:0 auto 36px}
+    h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0}
+    h1{font-size:clamp(60px,17vw,125px);line-height:.8;letter-spacing:-.035em}
+    h1 span{display:block;font-size:.42em;letter-spacing:.03em;margin-top:23px}
+    h2{font-size:clamp(46px,10vw,76px);line-height:.95}
+    .hero-text{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(29px,6vw,45px);line-height:1.15;margin:30px auto 0;max-width:650px}
+    .date{font-size:14px;letter-spacing:.22em;margin:32px 0 8px}
+    .scroll{margin-top:55px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+    .section-intro{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;line-height:1.3;max-width:650px;margin:24px auto 0}
+    .divider{width:90px;height:1px;background:var(--line);margin:35px auto}
+    .schedule{display:grid;gap:18px;margin-top:42px}
+    .event{
+      padding:28px 25px;background:var(--card);border:1px solid rgba(100,80,65,.16);
+      border-radius:2px;box-shadow:0 15px 40px rgba(80,60,45,.04)
+    }
+    .event-time{font-family:"Cormorant Garamond",Georgia,serif;font-size:47px}
+    .event-name{font-size:12px;text-transform:uppercase;letter-spacing:.17em;margin:8px 0 15px}
+    .event-address{font-size:13px;line-height:1.7;color:var(--muted)}
+    .dress-text{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,5vw,36px);line-height:1.35;max-width:700px;margin:25px auto 0}
+    .palette{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin:46px auto 0;max-width:660px}
+    .color{width:84px;height:84px;border-radius:50%;box-shadow:inset 0 0 18px rgba(0,0,0,.12)}
+    .rsvp-box{max-width:580px;margin:42px auto 0;text-align:left;padding:28px;background:rgba(255,255,255,.36);border:1px solid rgba(100,80,65,.18)}
+    label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:17px 0 8px}
+    input{width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;padding:12px 3px;color:var(--ink);font:16px "Montserrat",sans-serif;outline:none}
+    input:focus{border-bottom-color:var(--accent)}
+    .person-wrap{display:none}
+    .person-wrap.show{display:block}
+    .buttons{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+    button{
+      appearance:none;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);
+      padding:19px 18px;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;transition:.25s;
+    }
+    button:hover{background:var(--ink);color:var(--paper)}
+    button.active{background:var(--ink);color:var(--paper)}
+    button.decline.active{background:#8f8179;border-color:#8f8179}
+    .submit{width:100%;margin-top:18px;background:var(--ink);color:var(--paper)}
+    .submit:hover{background:var(--accent);border-color:var(--accent)}
+    .status{min-height:23px;text-align:center;margin-top:18px;font-size:13px;color:var(--muted)}
+    footer{padding:45px 20px 60px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    .admin-link{display:inline-block;margin-top:18px;color:inherit;text-decoration:none;opacity:.35;font-size:10px}
+    @media(min-width:650px){.buttons{grid-template-columns:1fr 1fr}.event{padding:32px}}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Свадебное приглашение</div>
+        <div class="line"></div>
+        <h1>Данил <span>&</span> Полина</h1>
+        <p class="hero-text">Дорогие наши и любимые,<br>мы женимся!</p>
+        <div class="date">07 · 10 · 2026</div>
+        <div class="line" style="margin-top:36px;margin-bottom:0"></div>
+        <div class="scroll">Листайте вниз</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="eyebrow">Наш день</div>
+        <h2>07 октября 2026</h2>
+        <div class="divider"></div>
+        <p class="section-intro">Мы будем счастливы разделить этот особенный день вместе с вами.</p>
+        <div class="schedule">
+          <article class="event">
+            <div class="event-time">11:20</div>
+            <div class="event-name">Торжественная регистрация</div>
+            <div class="event-address">Санкт-Петербург<br>Дворец бракосочетания № 2</div>
+          </article>
+          <article class="event">
+            <div class="event-time">После регистрации</div>
+            <div class="event-name">Праздничный банкет</div>
+            <div class="event-address">Санкт-Петербург, Пушкинский район,<br>посёлок Александровская, Волхонское шоссе</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="line"></div>
+        <h2>Dress code</h2>
+        <p class="dress-text">Для нас самое главное — ваше присутствие!<br>Но мы будем очень благодарны, если поддержите цветовую гамму нашей свадьбы.</p>
+        <div class="divider"></div>
+        <div class="palette" aria-label="Цветовая палитра">
+          <div class="color" style="background:var(--olive)"></div>
+          <div class="color" style="background:var(--rose)"></div>
+          <div class="color" style="background:var(--brown)"></div>
+          <div class="color" style="background:var(--cream)"></div>
+          <div class="color" style="background:var(--black)"></div>
+          <div class="color" style="background:var(--grey)"></div>
+          <div class="color" style="background:var(--light)"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <div class="wrap">
+        <div class="line"></div>
+        <h2>Вы с нами?</h2>
+        <p class="section-intro">Пожалуйста, сообщите нам о своём решении.</p>
+        <div class="rsvp-box">
+          <form id="rsvpForm">
+            <label for="guestName">Ваше имя и фамилия</label>
+            <input id="guestName" name="name" required placeholder="Например, Анна Иванова">
+
+            <div class="person-wrap" id="countWrap">
+              <label for="guestCount">Количество человек</label>
+              <input id="guestCount" name="count" type="number" min="1" max="10" value="1">
+            </div>
+
+            <div class="buttons">
+              <button type="button" id="acceptBtn" class="active">Я обязательно буду</button>
+              <button type="button" id="declineBtn" class="decline">К сожалению, не приду</button>
+            </div>
+            <input type="hidden" id="attendance" value="yes">
+
+            <button type="submit" class="submit">Отправить ответ</button>
+            <div class="status" id="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Данил & Полина · 07.10.2026
+    <br><a class="admin-link" href="./admin.html">Организаторам</a>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script>
+    const acceptBtn = document.getElementById('acceptBtn');
+    const declineBtn = document.getElementById('declineBtn');
+    const attendance = document.getElementById('attendance');
+    const countWrap = document.getElementById('countWrap');
+    const form = document.getElementById('rsvpForm');
+    const status = document.getElementById('status');
+
+    function setChoice(value){
+      attendance.value = value;
+      acceptBtn.classList.toggle('active', value === 'yes');
+      declineBtn.classList.toggle('active', value === 'no');
+      countWrap.classList.toggle('show', value === 'yes');
+    }
+    acceptBtn.onclick = () => setChoice('yes');
+    declineBtn.onclick = () => setChoice('no');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!window.WEDDING_CONFIG || !WEDDING_CONFIG.endpoint || WEDDING_CONFIG.endpoint.includes('PASTE')) {
+        status.textContent = 'Сайт готов. Для приёма ответов подключите Google Sheets по инструкции в README.';
+        return;
+      }
+      status.textContent = 'Отправляем ответ…';
+      const data = {
+        name: document.getElementById('guestName').value.trim(),
+        attendance: attendance.value,
+        count: attendance.value === 'yes' ? Number(document.getElementById('guestCount').value || 1) : 0
+      };
+      try {
+        await fetch(WEDDING_CONFIG.endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {'Content-Type':'text/plain;charset=utf-8'},
+          body: JSON.stringify(data)
+        });
+        form.reset();
+        setChoice('yes');
+        status.textContent = 'Спасибо! Ваш ответ сохранён 💍';
+      } catch(err) {
+        status.textContent = 'Не удалось отправить ответ. Попробуйте ещё раз.';
+      }
+    });
+  </script>
+</body>
+</html>

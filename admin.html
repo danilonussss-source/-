@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ответы гостей — Данил & Полина</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f2ed;color:#2f2d2b;font-family:Montserrat,Arial;padding:35px 18px}
+.wrap{max-width:900px;margin:auto}h1{font:56px "Cormorant Garamond",serif;margin:0 0 5px}.sub{color:#69635f;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}.stat{padding:22px;background:#fff8;border:1px solid #cfc7bf}.num{font:44px "Cormorant Garamond",serif}
+table{width:100%;border-collapse:collapse;background:#fff8}th,td{padding:14px;text-align:left;border-bottom:1px solid #ddd5ce;font-size:14px}th{font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+#message{color:#69635f;margin:20px 0}a{color:#2f2d2b}@media(max-width:600px){.stats{grid-template-columns:1fr}table{font-size:12px}th,td{padding:10px}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Ответы гостей</h1><div class="sub">Данил & Полина · 07.10.2026</div>
+<div class="stats"><div class="stat"><div class="num" id="yesPeople">—</div>человек будут</div><div class="stat"><div class="num" id="yesGuests">—</div>гостей подтвердили</div><div class="stat"><div class="num" id="noGuests">—</div>не смогут прийти</div></div>
+<div id="message">Загружаем ответы…</div>
+<table><thead><tr><th>Гость</th><th>Ответ</th><th>Человек</th><th>Дата ответа</th></tr></thead><tbody id="rows"></tbody></table>
+<p style="margin-top:24px"><a href="./index.html">← К приглашению</a></p>
+</div>
+<script src="./config.js"></script>
+<script>
+const msg=document.getElementById('message'), rows=document.getElementById('rows');
+async function load(){
+ if(!window.WEDDING_CONFIG || !WEDDING_CONFIG.endpoint || WEDDING_CONFIG.endpoint.includes('PASTE')){
+   msg.textContent='Подключите Google Sheets по инструкции в README.';
+   return;
+ }
+ try{
+   const res=await fetch(WEDDING_CONFIG.endpoint+'?action=list');
+   const data=await res.json();
+   const list=Array.isArray(data)?data:[];
+   const yes=list.filter(x=>x.attendance==='yes'), no=list.filter(x=>x.attendance==='no');
+   document.getElementById('yesPeople').textContent=yes.reduce((s,x)=>s+Number(x.count||0),0);
+   document.getElementById('yesGuests').textContent=yes.length;
+   document.getElementById('noGuests').textContent=no.length;
+   rows.innerHTML=list.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.attendance==='yes'?'Будет':'Не придёт'}</td><td>${Number(x.count||0)}</td><td>${esc(x.timestamp||'')}</td></tr>`).join('');
+   msg.textContent=list.length?'':'Ответов пока нет.';
+ }catch(e){msg.textContent='Не удалось загрузить ответы. Проверьте подключение.'}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+load();
+</script></body></html>
